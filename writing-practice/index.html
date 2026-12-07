@@ -1,0 +1,475 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Matric Writing Practice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;700&family=Noto+Sans+Myanmar:wght@400;700&display=swap">
+<style>
+:root{--bg:#F2F5F4;--surface:#fff;--ink:#14202A;--muted:#566570;--line:#D8DFE3;--accent:#0B6B6B;--accent-ink:#fff;--accent-soft:#DCEFEE;--good:#17703F;--good-bg:#E1F3E8;--bad:#B3261E;--bad-bg:#FBE5E3;--warn:#7A5200;--warn-bg:#FFF0CF;--hl:#FFE680;
+--f-body:'Atkinson Hyperlegible','Noto Sans Myanmar',system-ui,-apple-system,'Segoe UI',sans-serif;--f-head:'Bricolage Grotesque','Atkinson Hyperlegible','Noto Sans Myanmar',system-ui,sans-serif;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0E1418;--surface:#162026;--ink:#E7EEF2;--muted:#9BAAB4;--line:#2A3741;--accent:#5CC8C4;--accent-ink:#06201F;--accent-soft:#17343A;--good:#6FD9A0;--good-bg:#12301F;--bad:#FF918A;--bad-bg:#3B1715;--warn:#F3C86F;--warn-bg:#3A2D10;--hl:#6B5A10;color-scheme:dark}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-body);padding:0 max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+html[lang=my] body{line-height:1.9}
+.wrap{max-width:720px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-head);line-height:1.25;margin:0;text-wrap:balance}h1{font-size:28px}h2{font-size:21px}h3{font-size:17px}
+p{margin:0 0 .8em}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-left,0px))}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:38px}
+.brand{font-family:var(--f-head);font-weight:700;font-size:17px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;cursor:pointer;min-height:44px}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:15px}.btn:disabled{opacity:.5;cursor:default}
+.pill{font-weight:700;font-variant-numeric:tabular-nums;font-size:15px;background:var(--accent-soft);padding:5px 10px;border-radius:99px;white-space:nowrap}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.hero{padding:22px 0 6px}.hero p{color:var(--muted);max-width:54ch}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.cards{display:grid;gap:12px;margin-top:16px}
+.tile{display:block;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer}
+.tile:hover{border-color:var(--accent)}.tile b{font-family:var(--f-head);font-size:19px;display:block}
+.tile span{color:var(--muted);font-size:15px;display:block;margin-top:2px}
+.tile.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.tile.main span{color:inherit;opacity:.92}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 14px;cursor:pointer;font-size:15px;min-height:40px}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+input[type=text],textarea,select{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{resize:vertical;min-height:90px;line-height:1.6}
+#wt{min-height:320px}
+.lab{display:block;font-weight:700;font-size:15px;margin:10px 0 4px}
+.hint{color:var(--muted);font-size:14.5px}
+.wc{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}.wc.over{color:var(--bad);font-weight:700}.wc.ok{color:var(--good);font-weight:700}
+.tip,.warn,.good,.ex{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:16px}
+.tip{background:var(--accent-soft);border-left:5px solid var(--accent)}.warn{background:var(--warn-bg);border-left:5px solid var(--warn)}
+.good{background:var(--good-bg);border-left:5px solid var(--good)}.ex{background:var(--surface);border:1px solid var(--line)}
+.l{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;display:block;margin-bottom:3px;color:var(--muted)}
+ul,ol{padding-left:22px;margin:.3em 0 .8em}li{margin:3px 0}
+.list{display:grid;gap:10px;margin-top:10px}
+.it{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}
+.it:hover{border-color:var(--accent)}.it .n{flex:1;min-width:0}.it b{display:block}.it small{color:var(--muted)}
+.tag{display:inline-block;border-radius:99px;padding:1px 9px;font-size:13px;background:var(--accent-soft);margin-right:4px}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin:6px 0}
+.chk input{margin-top:5px;width:20px;height:20px;flex:none}.chk .a{font-weight:700;flex:none;width:1.2em}
+.ph{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.ph button{background:var(--accent-soft);border:0;border-radius:8px;padding:6px 10px;cursor:pointer;text-align:left;font-size:15px}
+.model{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 16px;margin:10px 0}
+.sent{padding:8px 10px;border-left:4px solid var(--warn);background:var(--warn-bg);border-radius:8px;margin:6px 0;font-size:16px}
+.passage{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.passage b{background:var(--hl);padding:0 3px;border-radius:3px}
+.scorebox{display:flex;align-items:baseline;gap:8px}.scorebox h1{font-size:34px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.tw{overflow-x:auto}
+@media (prefers-reduced-motion:no-preference){.good,.warn{animation:pop .18s ease-out}@keyframes pop{from{opacity:0;transform:translateY(-3px)}}}
+</style></head><body><div id="app"></div>
+<script>
+const ITEMS=[{"id":"l-env","type":"letter","job":"Tell news","title":"To a friend: caring for the environment","my":"သူငယ်ချင်းထံ − ပတ်ဝန်းကျင်ကို စောင့်ရှောက်ခြင်း","prompt":"You are <b>Su Su</b>. You live at <b>No. 15, Bogyoke Road, Taunggyi</b>. Write a letter to your friend, <b>Hla Hla</b>, telling her how you are trying to protect the environment and encouraging her to do the same.","promptMy":"သင်သည် Su Su ဖြစ်သည်။ ပတ်ဝန်းကျင်ကို ကာကွယ်ရန် သင်ကြိုးစားနေပုံကို သူငယ်ချင်း Hla Hla အား ပြောပြပြီး သူမကိုလည်း လိုက်လုပ်ရန် အားပေးသော စာရေးပါ။","chk":["Tells at least three things I do to protect the environment","Encourages Hla Hla to do the same","Each paragraph has one main idea"],"ideas":["What I do: cloth bag, plant trees, use less plastic, save electricity","Why it matters: clean air, healthy life, the future","Encourage her to do the same and ask what she does"],"model":"<p>No. 15, Bogyoke Road,<br>Taunggyi.<br>12th October 2026</p><p>Dear Hla Hla,</p><p>How are you? I hope you and your family are well. I am writing to tell you what I have been doing to protect our environment, and to ask you to join me.</p><p>First, I stopped using plastic bags. I carry a cloth bag to the market, and I use a metal bottle instead of buying water in plastic ones. Second, I walk to school, so I use less fuel and add no smoke to the air. Third, I sort my rubbish at home into paper, glass and food waste. At school, our club has planted twenty trees in the playground, and we clean the stream near our school every month.</p><p>These are small steps, but they make a difference. If everyone tried, our towns would be cleaner and healthier. I would be very happy if you started a green habit in your own school. Why not begin by planting a tree this rainy season?</p><p>Please write back and tell me what you decide to do. Give my best wishes to your parents.</p><p>Yours sincerely,<br>Su Su</p>","paper":1,"name":"Su Su","addr":"No. 15, Bogyoke Road, Taunggyi","to":"Hla Hla","phr":["I am writing to tell you what I have been doing to…","I would be very happy if you joined me.","Small steps make a big difference."]},{"id":"l-sorry","type":"letter","job":"Say sorry","title":"To an uncle: saying sorry","my":"ဦးလေးထံ − တောင်းပန်စာ","prompt":"You are <b>Kyaw Min</b>. You live at <b>No. 3, Station Road, Pathein</b>. Write a letter to your uncle, who lives in Yangon, saying sorry for not attending his house-warming party last Sunday and explaining why you could not come.","promptMy":"သင်သည် Kyaw Min ဖြစ်သည်။ ရန်ကုန်တွင်နေသော ဦးလေးအား သူ၏ အိမ်သစ်ဝင်ပွဲကို မတက်နိုင်ခဲ့သည့်အတွက် တောင်းပန်ပြီး အကြောင်းရင်းကို ရှင်းပြသော စာရေးပါ။","chk":["Says sorry clearly","Gives a believable reason","Promises to make up for it (a visit or a gift)","Each paragraph has one main idea"],"ideas":["Say sorry clearly at the start","Explain why (honest reason, e.g. exams, illness)","Promise to visit or make it up to him soon"],"model":"<p>No. 3, Station Road,<br>Pathein.<br>12th October 2026</p><p>Dear Uncle,</p><p>How are you? I hope you, Aunt and the children are well. I am writing to say sorry. I could not come to your house-warming party last Sunday.</p><p>I wanted very much to be there. Unfortunately, heavy rain flooded the road to the bus station, and no buses left Pathein that day. I waited for three hours, but in the end I had to go home. I felt very sad because I know the party was a special day for your family.</p><p>Please forgive me. I will come to Yangon in the school holiday, and I will bring a small gift for your new home. Then you can show me every room.</p><p>Please give my love to Aunt and the children.</p><p>Yours lovingly,<br>Kyaw Min</p>","paper":1,"name":"Kyaw Min","addr":"No. 3, Station Road, Pathein","to":"Uncle","phr":["I am writing to say sorry for…","I could not come because…","Please forgive me.","I promise I will visit you soon."]},{"id":"l-stress","type":"letter","job":"Encourage / advise","title":"To a friend: stress at exam time","my":"သူငယ်ချင်းထံ − စာမေးပွဲကာလ စိတ်ဖိစီးမှု","prompt":"You are <b>Nanda</b>. You live at <b>No. 8, Lanmadaw Road, Mandalay</b>. Write a letter to your friend, <b>Thiri</b>, telling her how stress is affecting you during exam time and asking for advice.","promptMy":"သင်သည် Nanda ဖြစ်သည်။ စာမေးပွဲကာလ စိတ်ဖိစီးမှုက သင့်ကို မည်သို့ ထိခိုက်နေသည်ကို သူငယ်ချင်း Thiri အား ပြောပြပြီး အကြံတောင်းသော စာရေးပါ။","chk":["Explains what makes me stressed and how it affects me","Asks for advice clearly","Each paragraph has one main idea"],"ideas":["What makes me stressed (exams, parents’ hopes, no sleep)","How it affects me (headaches, cannot concentrate)","Ask her for advice: breaks, exercise, study plan"],"model":"<p>No. 8, Lanmadaw Road,<br>Mandalay.<br>20th October 2026</p><p>Dear Thiri,</p><p>How are you? I hope you are well and enjoying your studies. I am writing because I need some advice from you.</p><p>The exams are coming soon, and I feel very stressed. My parents expect me to get good marks in every subject, so I study late every night. As a result, I often have headaches and I cannot sleep well. I also feel lonely because I have no time to see my friends. Sometimes I cannot concentrate, and I worry that I will fail.</p><p>I have tried to relax by listening to music, but it does not help much. You always seem calm, so I would like to know what you do. Do you take breaks? Do you exercise? Please tell me how you plan your study time and how you cope with stress.</p><p>I would be very grateful for your advice. Please write back soon and give my regards to your family.</p><p>With love,<br>Nanda</p>","paper":2,"name":"Nanda","addr":"No. 8, Lanmadaw Road, Mandalay","to":"Thiri","phr":["I am writing because I need some advice from you.","I would like to know what you do.","I would be very grateful for your advice."]},{"id":"l-book","type":"letter","job":"Recommend","title":"To a friend: recommending a book","my":"သူငယ်ချင်းထံ − စာအုပ်အကြံပြုခြင်း","prompt":"You are <b>Aung Aung</b>. You live at <b>No. 21, Bogyoke Street, Sagaing</b>. Write a letter to your friend, <b>Kyaw Zin</b>, recommending a book you have recently read and telling him why he should read it.","promptMy":"သင်သည် Aung Aung ဖြစ်သည်။ မကြာသေးမီက ဖတ်ခဲ့သော စာအုပ်တစ်အုပ်ကို သူငယ်ချင်း Kyaw Zin အား အကြံပြုပြီး ဘာကြောင့် ဖတ်သင့်သည်ကို ပြောပြသော စာရေးပါ။","chk":["Gives the name of the book and what it is about","Gives at least two reasons to read it","Asks him to read it and to write back","Each paragraph has one main idea"],"ideas":["The name of the book and what it is about","Two reasons to read it (easy English, a good lesson)","Ask him to read it and write back"],"model":"<p>No. 21, Bogyoke Street,<br>Sagaing.<br>12th October 2026</p><p>Dear Kyaw Zin,</p><p>How are you? I hope you are well and enjoying your studies. I am writing to recommend a book that I have just finished. It is called <i>The Last Leaf</i>, a short story by O. Henry.</p><p>The story is about two young artists, Sue and Johnsy. Johnsy is very ill, and she believes that she will die when the last leaf falls from the tree outside her window. An old neighbour does something very kind to give her hope. I will not tell you the end, because I want you to enjoy it.</p><p>I think you should read it for two reasons. First, it is short and the English is easy to follow, so it will also help your vocabulary. Second, it teaches us about friendship and sacrifice. I kept thinking about it for days.</p><p>Please read it and tell me what you think.</p><p>Your friend,<br>Aung Aung</p>","paper":2,"name":"Aung Aung","addr":"No. 21, Bogyoke Street, Sagaing","to":"Kyaw Zin","phr":["I am writing to recommend a book that I have just finished.","It is about…","I think you should read it because…"]},{"id":"l-thanks","type":"letter","job":"Say thank you","title":"To an uncle: thanks for a gift","my":"ဦးလေးထံ − လက်ဆောင်အတွက် ကျေးဇူးတင်စာ","prompt":"You are <b>Phyu Phyu</b>. You live at <b>No. 5, Pagoda Road, Monywa</b>. Write a letter to your uncle, who lives in Singapore, thanking him for the English dictionary he sent you and telling him how it helps you.","promptMy":"သင်သည် Phyu Phyu ဖြစ်သည်။ စင်္ကာပူတွင်နေသော ဦးလေးထံမှ ရရှိသော အင်္ဂလိပ်အဘိဓာန်အတွက် ကျေးဇူးတင်ပြီး ၎င်းက သင့်ကို မည်သို့ အကူအညီပေးသည်ကို ပြောပြသော စာရေးပါ။","chk":["Thanks him clearly for the gift","Explains at least two ways the gift is useful","Gives him some news about my studies","Each paragraph has one main idea"],"ideas":["Thank him for the gift (what is it?)","Say how it helps your studies or life","Give your news and ask about him; invite him to visit"],"model":"<p>No. 5, Pagoda Road,<br>Monywa.<br>12th October 2026</p><p>Dear Uncle,</p><p>How are you? I hope you and Aunt are well in Singapore. I am writing to thank you for the English dictionary. It arrived yesterday, and I am very happy with it.</p><p>It was so kind of you. The dictionary is very useful for my studies. When I read a new word in my textbook, I can find its meaning and an example sentence at once. It also shows me how to say the word, so my speaking is getting better. I use it every evening when I do my homework and write my essays.</p><p>At school I am working hard for the Matriculation Examination. My English is improving, and my teacher says my writing is much clearer now.</p><p>Thank you again. Please give my love to Aunt.</p><p>Yours lovingly,<br>Phyu Phyu</p>","paper":3,"name":"Phyu Phyu","addr":"No. 5, Pagoda Road, Monywa","to":"Uncle","phr":["I am writing to express my sincere thanks for…","It was so kind of you.","I really appreciate it."]},{"id":"l-festival","type":"letter","job":"Tell news","title":"To a cousin: a festival I enjoyed","my":"ညီအစ်ကိုဝမ်းကွဲထံ − ပျော်ခဲ့သောပွဲတော်","prompt":"You are <b>Zaw Zaw</b>. You live at <b>No. 27, Lake Road, Kalaw</b>. Write a letter to your cousin, <b>Min Min</b>, telling him about a traditional festival you enjoyed recently and inviting him to join you next year.","promptMy":"သင်သည် Zaw Zaw ဖြစ်သည်။ မကြာသေးမီက ပျော်ခဲ့သော ရိုးရာပွဲတော်အကြောင်း ဝမ်းကွဲ Min Min အား ပြောပြပြီး ဖိတ်ခေါ်သော စာရေးပါ။","chk":["Describes the festival and what I did there","Invites my cousin to join next year","Each paragraph has one main idea"],"ideas":["Which festival, where and when","What happened: food, music, lights, games","Why you enjoyed it; invite him/her next year"],"model":"<p>No. 27, Lake Road,<br>Kalaw.<br>25th October 2026</p><p>Dear Min Min,</p><p>How are you? I hope you and your parents are well. I am writing to tell you about the Tazaungdaing festival that I enjoyed last month.</p><p>It is held on the full moon day of Tazaungmon. On that night, people in our town released fire balloons into the sky. Some balloons were shaped like animals, and they glowed beautifully in the dark. We also offered new robes to the monks and shared sweet rice with our neighbours. My friends and I stayed up late, listened to music and took many photographs.</p><p>I enjoyed it very much because everyone was happy and friendly. It also reminded me how important our traditions are.</p><p>Why don’t you come and stay with us next year? I am sure you will love it. Please write soon and let me know.</p><p>Yours lovingly,<br>Zaw Zaw</p>","paper":3,"name":"Zaw Zaw","addr":"No. 27, Lake Road, Kalaw","to":"Min Min","phr":["I am writing to tell you about a festival that I enjoyed very much.","The best part was…","I wish you had been there."]},{"id":"l-invite","type":"letter","job":"Invite","name":"Hnin Wai","addr":"No. 24, Thiri Road, Pyin Oo Lwin","to":"Ei Mon","title":"To a friend: inviting her to a school event","my":"သူငယ်ချင်းထံ − ကျောင်းပွဲသို့ ဖိတ်ကြားခြင်း","prompt":"You are <b>Hnin Wai</b>. You live at <b>No. 24, Thiri Road, Pyin Oo Lwin</b>. Write a letter to your friend, <b>Ei Mon</b>, inviting her to your school’s science fair. Tell her when and where it will be held and what she can see, and ask her to stay with your family for the weekend.","promptMy":"သင်သည် Hnin Wai ဖြစ်သည်။ သင့်ကျောင်း၏ သိပ္ပံပြပွဲသို့ သူငယ်ချင်း Ei Mon အား ဖိတ်ကြားသော စာရေးပါ။ ဘယ်အချိန်၊ ဘယ်နေရာတွင် ကျင်းပမည်၊ ဘာတွေ ကြည့်ရှုနိုင်မည်ကို ပြောပြပြီး ရက်ပိတ်ရက်တွင် သင့်မိသားစုနှင့် နေရန်လည်း ဖိတ်ပါ။","chk":["Gives the date, time and place of the fair","Tells her what she can see or do there","Invites her to stay for the weekend","Each paragraph has one main idea"],"ideas":["When and where the fair is","What she can see (projects, models, robots)","Ask her to stay for the weekend; how she will travel"],"phr":["I am delighted to invite you to…","It will be held on… at…","I would be very happy if you could come.","Please let me know when you can come."],"model":"<p>No. 24, Thiri Road,<br>Pyin Oo Lwin.<br>5th December 2026</p><p>Dear Ei Mon,</p><p>I trust this letter finds you and your family in excellent health. As for me, I am busy but happy. What have you been doing lately? I am writing to invite you to our school’s science fair.</p><p>The fair will be held in our school hall on Saturday, 19th December, from 9 a.m. to 4 p.m. Students from every class will show their projects. You can see a model solar house, a small water filter and a robot that can sweep the floor. My group has made a rainwater collector, and I will explain it to you.</p><p>The fair ends in the afternoon, so I would like you to stay with us for the weekend. My parents will be delighted to see you, and we can visit the market on Sunday. Please let me know which bus you will take, and I will meet you at the station.</p><p>I will be waiting eagerly for your reply.</p><p>With warm regards,<br>Hnin Wai</p>"},{"id":"l-course","type":"letter","job":"Tell news","name":"Ko Ko","addr":"No. 5, Strand Road, Mawlamyine","to":"Zin Min","title":"To a friend: an English course I joined","my":"သူငယ်ချင်းထံ − ကျွန်ုပ်တက်ခဲ့သော အင်္ဂလိပ်စာသင်တန်း","prompt":"You are <b>Ko Ko</b>. You live at <b>No. 5, Strand Road, Mawlamyine</b>. Write a letter to your friend, <b>Zin Min</b>, telling him about an English speaking course you joined during the holidays. Say what you learned and ask him to join the next course.","promptMy":"သင်သည် Ko Ko ဖြစ်သည်။ ကျောင်းပိတ်ရက်တွင် သင်တက်ခဲ့သော အင်္ဂလိပ်စကားပြောသင်တန်းအကြောင်း သူငယ်ချင်း Zin Min အား ပြောပြပါ။ ဘာတွေ သင်ယူခဲ့သည်ကို ပြောပြပြီး နောက်သင်တန်းသို့ လိုက်ရန် ဖိတ်ပါ။","chk":["Says where, when and for how long the course was","Says what I learned or how I improved","Asks him to join the next course","Each paragraph has one main idea"],"ideas":["Where, when and how long the course was","What we did and what I learned","Ask him to join the next course"],"phr":["I am writing to tell you about…","At the beginning, I was shy, but…","As a result, I can now…","I am sure you will enjoy it."],"model":"<p>No. 5, Strand Road,<br>Mawlamyine.<br>10th December 2026</p><p>Dear Zin Min,</p><p>I hope life is treating you kindly. Here, I am fine and busy with my studies. How are things going with you? I am writing to tell you about an English speaking course that I joined during the holidays.</p><p>The course lasted for four weeks, and we met every morning at the Youth Centre. Our teacher, Daw Mya, was patient and friendly. First, we practised short conversations in pairs. Then we gave small talks about our hometowns. At the beginning, I was shy, but I soon felt more confident. As a result, I can now speak English with fewer mistakes, and I understand English songs better.</p><p>Another good point is that I made many new friends. Because of this, I would like you to join the next course, which starts in January. I am sure you will enjoy it and learn a lot.</p><p>Please write back soon and tell me your decision.</p><p>With love,<br>Ko Ko</p>"},{"id":"l-weather","type":"letter","job":"Ask and tell","name":"Mya Thida","addr":"No. 16, Hospital Road, Hpa-An","to":"Naw Eh","title":"To a pen friend: the weather","my":"စာရေးဖော်ထံ − ရာသီဥတုအကြောင်း","prompt":"You are <b>Mya Thida</b>. You live at <b>No. 16, Hospital Road, Hpa-An</b>. Write a letter to your pen friend, <b>Naw Eh</b>, who lives in Kalay. Ask how the weather is there, tell her about the weather in your town and say what you do in this season.","promptMy":"သင်သည် Mya Thida ဖြစ်သည်။ ကလေးမြို့တွင်နေသော စာရေးဖော် Naw Eh ထံ စာရေးပါ။ ထိုမြို့၏ ရာသီဥတုကို မေးပြီး သင့်မြို့၏ ရာသီဥတုနှင့် ဤရာသီတွင် သင်လုပ်သည့်အရာများကို ပြောပြပါ။","chk":["Asks about the weather in Kalay","Describes the weather in my town","Says what I do in this season","Each paragraph has one main idea"],"ideas":["Ask: How is the weather in Kalay?","Tell: the weather here (cool, foggy, dry)","What I do in this season; ask what she does"],"phr":["I would like to ask about the weather in…","Here, it is… at this time of year.","The weather is changing because…","What do you usually do when…?"],"model":"<p>No. 16, Hospital Road,<br>Hpa-An.<br>8th December 2026</p><p>Dear Naw Eh,</p><p>It was a pleasure to receive your last letter, and I hope you and your family are keeping well. As for me, I am fine and enjoying the new school year. What is keeping you busy these days?</p><p>I would like to ask about the weather in Kalay. Here in Hpa-An, it is cool and dry in December, and the mornings are often foggy. The weather is changing because the rainy season has just ended. I hear that Kalay is much colder than our town. Is it true that you need a thick jacket in the morning?</p><p>In this season, I like to go for a walk by the river with my friends. We also help my grandmother to dry rice in the sun. What do you usually do when it is cold? Please tell me about your favourite season, too.</p><p>I look forward to hearing all about it.</p><p>Your friend,<br>Mya Thida</p>"},{"id":"e-pollution","type":"essay","job":"","title":"The causes and effects of pollution","my":"ညစ်ညမ်းမှု၏ အကြောင်းရင်းများနှင့် အကျိုးဆက်များ","prompt":"Write an essay on <b>The causes and effects of pollution</b>.","promptMy":"ညစ်ညမ်းမှု၏ အကြောင်းရင်းများနှင့် အကျိုးဆက်များ အကြောင်း ဆောင်းပါးရေးပါ။","chk":["Introduction names the topic and gives my view or plan","Each body paragraph has one main idea and an example","Every idea is relevant to the topic"],"ideas":["Causes: factories, vehicle smoke, rubbish dumped in water, pesticides, cutting trees","Effects: illness, acid rain, global warming, harm to animals","Solutions: recycle, renewable energy, strong laws, plant trees"],"model":"<p>Pollution is one of the greatest threats to our planet today. It means adding harmful substances to the air, water and soil. In this essay, I will discuss its main causes and its effects.</p><p>The first cause is the burning of fossil fuels. Cars, factories and power stations release smoke and gases into the air. Secondly, industries and farms pollute water and soil with chemical wastes, fertilisers and pesticides. In addition, people throw away plastic and electronic waste carelessly, and it does not break down for many years.</p><p>These causes lead to serious effects. Polluted air results in asthma, eye irritation and even lung cancer, and the extra greenhouse gases make the earth warmer. Polluted water spreads diseases such as cholera and diarrhoea, and it kills fish and other aquatic life. Moreover, noise and light pollution harm our sleep and our mental health.</p><p>However, we can reduce pollution. Governments should make stricter laws for factories, and everyone should use public transport, plant trees and recycle waste. We should also use renewable energy such as the sun and the wind.</p><p>In conclusion, pollution is caused mainly by human activities, so only human action can stop it. If we act now, we can protect our health and leave a clean earth for the next generation.</p>","paper":1,"words":["pollution","dispose of","fossil fuels","greenhouse effect","acid rain","recycle"]},{"id":"e-manners","type":"essay","job":"","title":"Good manners make a good citizen","my":"ကောင်းမွန်သော ကျင့်ဝတ်သည် ကောင်းမွန်သော နိုင်ငံသားကို ဖန်တီးသည်","prompt":"Write an essay on <b>Good manners make a good citizen</b>.","promptMy":"ကောင်းမွန်သော ကျင့်ဝတ်သည် ကောင်းမွန်သော နိုင်ငံသားကို ဖန်တီးသည် − ဆောင်းပါးရေးပါ။","chk":["Introduction names the topic and gives my view or plan","Each body paragraph has one main idea and an example","Every idea is relevant to the topic"],"ideas":["Manners begin at home: children copy parents","Manners: respect elders, say please and thank you, be kind, obey rules","Result: peace, trust, a good community, success at work"],"model":"<p>Manners are the way a person behaves in society. A person who has good manners is respected everywhere, and such a person becomes a good citizen. In my view, good manners are the foundation of a peaceful society.</p><p>Firstly, good manners create a pleasant atmosphere at home and at school. When we greet people politely, say “thank you” and “sorry”, and show respect to our elders, others feel comfortable and happy.</p><p>Secondly, good manners help us to get on well in life. An employee who is punctual, honest and helpful is trusted by the employer and is likely to be promoted. In our culture, for example, a junior waits for a senior to start eating, which shows respect.</p><p>Thirdly, good manners are learnt from role models. Children imitate their parents and teachers, so the elders must set a good example. Teenagers can also be misled by celebrities, films and the internet, so they should choose their role models carefully.</p><p>Some people believe that talent matters more than manners. However, a talented person who is rude will lose friends and opportunities.</p><p>To sum up, good manners make our life smooth and our society strong. Therefore, everyone should practise them every day.</p>","paper":1,"words":["manners","respect","polite","citizen","responsible","behaviour"]},{"id":"e-renewable","type":"essay","job":"","title":"Why we should use renewable energy","my":"ပြန်လည်ပြည့်ဖြိုးသော စွမ်းအင်ကို ဘာကြောင့် သုံးသင့်သလဲ","prompt":"Write an essay on <b>Why we should use renewable energy</b>.","promptMy":"ပြန်လည်ပြည့်ဖြိုးသော စွမ်းအင်ကို ဘာကြောင့် သုံးသင့်သလဲ − ဆောင်းပါးရေးပါ။","chk":["Introduction names the topic and gives my view or plan","Each body paragraph has one main idea and an example","Every idea is relevant to the topic"],"ideas":["Fossil fuels will run out and cause pollution","Sun, wind and water are free, clean and never run out","Myanmar has sunshine and rivers; new jobs; saves money later"],"model":"<p>Our world depends on energy for homes, factories, transport and schools. At present, most of this energy comes from coal, oil and gas, but these fuels are running out and they damage the environment. For these reasons, we should use renewable energy.</p><p>First, renewable energy is inexhaustible. The sun will shine and the wind will blow as long as the earth exists, whereas fossil fuels take millions of years to form.</p><p>Second, it is clean. Solar panels, wind turbines and hydropower plants produce electricity without releasing carbon dioxide, so they do not cause air pollution or global warming.</p><p>Third, it can reduce costs in the long run. Wind power is now one of the cheapest forms of energy, and solar panels are especially useful in remote villages that have no electricity grid.</p><p>Some people argue that renewable energy has drawbacks. For example, hydropower dams may flood land, and solar and wind power depend on the weather. Nevertheless, these problems are small compared with the harm caused by burning fossil fuels, and technology is improving all the time.</p><p>In conclusion, renewable energy is the best choice for our future. Governments and citizens should work together to adopt it before it is too late.</p>","paper":1,"words":["renewable","solar power","wind energy","inexhaustible","fossil fuels","electricity"]},{"id":"e-ai","type":"essay","job":"","title":"The impact of artificial intelligence on our lives","my":"ကျွန်ုပ်တို့ဘဝအပေါ် AI ၏ သက်ရောက်မှု","prompt":"Write an essay on <b>The impact of artificial intelligence on our lives</b>.","promptMy":"ကျွန်ုပ်တို့ဘဝအပေါ် AI ၏ သက်ရောက်မှု − ဆောင်းပါးရေးပါ။","chk":["Introduction names the topic and gives my view or plan","Each body paragraph has one main idea and an example","Every idea is relevant to the topic"],"ideas":["AI = computers that learn from examples (not just any machine)","Good: health, farming, transport, translation, education","Bad: job loss, wrong information, privacy, cost for poor families"],"model":"<p>Artificial Intelligence, or AI, is the science of making machines that can think and act like humans. It is now part of our daily life, and its impact is both positive and negative.</p><p>Firstly, AI makes our life easier. When we type a message, the computer suggests words and corrects our spelling. Google Maps and GPS apps help us to reach unfamiliar places. In hospitals, robots deliver food and medicine to patients, and in education, AI helps teachers to grade tests.</p><p>Secondly, AI makes work safer and faster. Self-driving cars can reduce driver error and accidents, and AI-powered robots in factories can produce goods in less time. Robotic boats are even used to clean lakes, rivers and seas.</p><p>However, AI also has drawbacks. When machines do the work of human workers, many people may lose their jobs. In addition, if powerful AI tools fall into the hands of bad people, they can cause great harm.</p><p>In my opinion, the benefits of AI outweigh its risks if we control it wisely. Governments should make clear rules, and people should keep learning new skills.</p><p>In conclusion, AI is a powerful tool. Whether it helps or harms us depends on how we use it.</p>","paper":2,"words":["artificial intelligence","learn from data","translation","self-driving","privacy","job loss"]},{"id":"e-stress","type":"essay","job":"","title":"How to deal with stress","my":"စိတ်ဖိစီးမှုကို ဘယ်လို ကိုင်တွယ်မလဲ","prompt":"Write an essay on <b>How to deal with stress</b>.","promptMy":"စိတ်ဖိစီးမှုကို ဘယ်လို ကိုင်တွယ်မလဲ − ဆောင်းပါးရေးပါ။","chk":["Introduction names the topic and gives my view or plan","Each body paragraph has one main idea and an example","Every idea is relevant to the topic"],"ideas":["Causes: exams, work, money, family problems","Effects: headaches, poor sleep, worry, cannot concentrate","Ways to cope: exercise, rest, talk to friends, timetable, hobbies"],"model":"<p>Stress is a normal reaction to pressure, and almost everyone suffers from it at some time. Students feel it before exams, and workers feel it when deadlines are near. If it continues for a long time, it can harm both the body and the mind, so we should know how to deal with it.</p><p>Stress affects our health in many ways. We may have headaches, we may not sleep well, and we may feel tired and worried all the time. Some people put on or lose weight, and others find it hard to concentrate.</p><p>Fortunately, there are several ways to reduce stress. First, we should exercise regularly, at least three times a week, because physical activity produces chemicals in the brain that make us feel happier. Second, we can practise mindfulness, which means paying attention to the present moment. Third, laughter and time with friends and family can lift our mood.</p><p>We should also plan our time well. A student who studies a little every day will feel less pressure than one who studies only at the last minute. Keeping a diary of our feelings can help us understand what worries us.</p><p>In conclusion, stress cannot be avoided completely, but it can be managed. If we take care of our body and mind, we will cope with life’s challenges more easily.</p>","paper":2,"words":["stress","pressure","relax","concentrate","timetable","mental health"]},{"id":"e-colours","type":"essay","job":"","title":"Why colours matter in our life","my":"အရောင်များသည် ဘဝတွင် ဘာကြောင့် အရေးကြီးသလဲ","prompt":"Write an essay on <b>Why colours matter in our life</b>.","promptMy":"အရောင်များသည် ကျွန်ုပ်တို့ဘဝတွင် ဘာကြောင့် အရေးကြီးသလဲ − ဆောင်းပါးရေးပါ။","chk":["Introduction names the topic and gives my view or plan","Each body paragraph has one main idea and an example","Every idea is relevant to the topic"],"ideas":["Colours send messages (traffic lights: red, amber, green)","Colours affect mood and health (blue is calm)","Colours show culture and identity (flags, festival clothes)"],"model":"<p>We live in a world of colour from our earliest days. Colours do not only make things beautiful. They also carry meanings, and they are an important part of our language and our culture.</p><p>Firstly, colours are used to send messages quickly. The traffic lights, for example, use red for stop, amber for slow down and green for go. Companies choose the colour of their brand carefully. A bank uses a calm blue to show that it is trustworthy, and advertisers use bright, cheerful colours to suggest a happier future.</p><p>Secondly, colours show identity. We wear uniforms at school or in the army to show that we belong to a group, and football fans wear the colours of their team. The colours of a national flag represent the history, beliefs and values of a country.</p><p>Thirdly, English is full of colour idioms. When people feel sad, they feel blue. A person who is in the pink is in good health, and a company that is in the red is losing money. Learning these idioms improves our English.</p><p>Colours can also influence our feelings. Red can stimulate us, while grey can make us feel passive.</p><p>In conclusion, colours matter because they communicate, identify and influence us. Without them, our life would be dull.</p>","paper":2,"words":["colour","symbol","mood","culture","traffic lights","identity"]},{"id":"e-comm","type":"essay","job":"","title":"The importance of communication skills","my":"ဆက်သွယ်ရေးကျွမ်းကျင်မှု၏ အရေးပါပုံ","prompt":"Write an essay on <b>The importance of communication skills</b>.","promptMy":"ဆက်သွယ်ရေးကျွမ်းကျင်မှု၏ အရေးပါပုံ − ဆောင်းပါးရေးပါ။","chk":["Introduction names the topic and gives my view or plan","Each body paragraph has one main idea and an example","Every idea is relevant to the topic"],"ideas":["What it means: listening, speaking, writing, body language","Why it matters: jobs and interviews, friendships, avoiding misunderstanding","How to improve: practise, read, join clubs, listen well"],"model":"<p>Communication skills are the abilities to share our ideas, feelings and knowledge clearly in speech or in writing. In the twenty-first century, they are regarded as a vital life skill. In my opinion, everyone should work to improve them.</p><p>Firstly, good communication helps us to succeed in our careers. Employers look for people who can explain their ideas, listen carefully and work with others. In Myanmar, the growth of business, tourism and contact with foreigners means that people who can speak English well are in great demand.</p><p>Secondly, communication builds good relationships. When we listen politely, use a suitable tone of voice and respect other people’s turn to talk, we avoid misunderstandings. In contrast, poor communication at home or at school can cause quarrels.</p><p>Thirdly, communication skills can be developed. The home is the best place to begin, because children learn vocabulary and polite language from their parents. Schools can also help by giving students many chances to speak, present and write.</p><p>Some people think that communication is a natural gift. However, even shy students can improve by practising every day.</p><p>In conclusion, communication skills open the door to success and friendship. Therefore, we should practise them whenever we can.</p>","paper":3,"words":["communication","misunderstanding","confidence","body language","interview","express"]},{"id":"e-festival","type":"essay","job":"","title":"The most enjoyable festival in Myanmar","my":"မြန်မာနိုင်ငံ၏ အပျော်ရွှင်ဆုံး ပွဲတော်","prompt":"Write an essay on <b>The most enjoyable festival in Myanmar</b>.","promptMy":"မြန်မာနိုင်ငံ၏ အပျော်ရွှင်ဆုံး ပွဲတော် − ဆောင်းပါးရေးပါ။","chk":["Introduction names the topic and gives my view or plan","Each body paragraph has one main idea and an example","Every idea is relevant to the topic"],"ideas":["Choose one festival (Thingyan, Thadingyut, Tazaungdaing)","What people do: water, lights, food, family visits","Why it is enjoyable and what it teaches us"],"model":"<p>Myanmar is a land of festivals, and nearly every month has one. Among them all, I think Thingyan, the Water Festival, is the most enjoyable. It is celebrated in April to welcome the Myanmar New Year.</p><p>Firstly, Thingyan is full of fun. For three or four days, people throw water at each other from pandals and trucks. Nobody should be angry, because the water is meant to wash away bad luck and sins of the old year. Young and old, rich and poor, all join in the play.</p><p>Secondly, it is a time for family and kindness. Many people return to their home towns to meet their relatives. They also keep the precepts, offer food to monks, and pour water on the hands of their elders to show respect.</p><p>Thirdly, Thingyan shows our culture. We can enjoy traditional songs, dances and special food such as mont lone yay baw. Tourists who visit during this time often say that they will never forget it.</p><p>Of course, some people complain about the noise or the traffic. However, these problems are small compared with the joy the festival brings.</p><p>To sum up, Thingyan is the most enjoyable festival because it brings fun, family and culture together.</p>","paper":3,"words":["festival","celebrate","tradition","merit","lantern","Thingyan"]},{"id":"e-disabled","type":"essay","job":"","title":"How disabled people can be successful","my":"မသန်စွမ်းသူများ ဘဝတွင် အောင်မြင်နိုင်ပုံ","prompt":"Write an essay on <b>How disabled people can be successful in life</b>.","promptMy":"မသန်စွမ်းသူများ ဘဝတွင် အောင်မြင်နိုင်ပုံ − ဆောင်းပါးရေးပါ။","chk":["Introduction names the topic and gives my view or plan","Each body paragraph has one main idea and an example","Every idea is relevant to the topic"],"ideas":["Strong will and hard work (Helen Keller, Stephen Hawking)","Education, training and special tools","Support from family and society; equal chances at work"],"model":"<p>Many people think that a disability must stop a person from living a successful life. The stories of Helen Keller and many others prove that this is not true. With the right attitude and support, disabled people can achieve great things.</p><p>Firstly, a positive attitude is the key. Helen Keller was blind and deaf, yet she never gave up. She learnt to read, write and speak, and she graduated from college. Her determination turned a dark and silent world into one full of knowledge.</p><p>Secondly, good teachers and loving families make a great difference. Annie Sullivan taught Helen language by spelling words into her hand, and she was patient even when Helen was violent. Without such support, Helen might never have learnt to communicate.</p><p>Thirdly, society should give disabled people equal chances. Schools should provide special teaching, and employers should offer jobs to people who have the skills. Modern technology, such as speech software and special computers, also helps them to work.</p><p>Some people argue that disabled people need only pity. However, what they really need is opportunity and respect.</p><p>In conclusion, disabled people can be successful if they have determination, support and equal opportunities. We should all help to create such a society.</p>","paper":3,"words":["disability","determination","equal opportunity","support","confidence","achieve"]},{"id":"e-language","type":"essay","title":"The benefits of learning a foreign language","my":"နိုင်ငံခြားဘာသာ သင်ယူခြင်း၏ အကျိုးများ","prompt":"Write an essay on <b>The benefits of learning a foreign language</b>.","promptMy":"နိုင်ငံခြားဘာသာ သင်ယူခြင်း၏ အကျိုးများ − ဆောင်းပါးရေးပါ။","ideas":["Better jobs and scholarships","A stronger brain: memory, concentration","Understanding other cultures, travel and friends"],"words":["foreign language","scholarship","career","culture","open-minded","fluent"],"model":"<p>Today the world is more connected than ever before. Because of this, learning a foreign language has become very important. In my opinion, it brings many benefits to our careers, our minds and our understanding of other people.</p><p>Firstly, a foreign language helps us to find better jobs. Many companies need staff who can speak English or Chinese, and these workers often earn higher salaries. For example, a guide who speaks English can work with tourists from many countries. Moreover, if we speak a foreign language, we can study abroad and apply for scholarships.</p><p>Secondly, learning a language is good for our brain. Research shows that it improves memory and helps us to concentrate. In addition, we can enjoy books, films and websites in their original language.</p><p>Finally, a foreign language helps us to understand other cultures. When we travel, we can talk with local people and make friends. As a result, we respect different customs and become more open-minded.</p><p>In conclusion, learning a foreign language opens many doors for our future. Therefore, every student should study at least one foreign language seriously.</p>"},{"id":"e-social","type":"essay","title":"Social media addiction among young people","my":"လူငယ်များအကြား ဆိုရှယ်မီဒီယာစွဲလန်းမှု","prompt":"Write an essay on <b>Social media addiction among young people</b>.","promptMy":"လူငယ်များအကြား ဆိုရှယ်မီဒီယာစွဲလန်းမှု − ဆောင်းပါးရေးပါ။","ideas":["Causes: boredom, friends, easy phones and internet","Effects: poor grades, bad sleep, tired eyes, loneliness","Solutions: time limits, sports and clubs, time with family"],"words":["addiction","social media","distracted","privacy","time limit","online"],"model":"<p>Social media, such as Facebook and TikTok, is very popular among young people. However, many teenagers use it too much, and some of them cannot stop. This problem is called social media addiction, and it needs our attention.</p><p>There are several causes. Firstly, young people feel bored, so they look at their phones for fun. Secondly, they want to stay in touch with friends and are afraid of missing the news. Moreover, smartphones and cheap internet make it easy to go online at any time.</p><p>The effects can be serious. To begin with, students who spend hours online have less time to study, so their grades get worse. Also, using phones late at night causes poor sleep and tired eyes. Furthermore, some teenagers spend less time with their families and feel lonely in real life.</p><p>Fortunately, we can solve this problem. Students should set a time limit for their phone use and turn off their phones before bed. Parents can help by spending more time with their children. Schools can also organise sports and clubs.</p><p>To sum up, social media is useful if we use it carefully. If we control our time, we will be healthier and more successful.</p>"},{"id":"e-online","type":"essay","title":"The advantages and disadvantages of online education","my":"အွန်လိုင်းပညာရေး၏ အကျိုးအပြစ်များ","prompt":"Write an essay on <b>The advantages and disadvantages of online education</b>.","promptMy":"အွန်လိုင်းပညာရေး၏ အကျိုးအပြစ်များ − ဆောင်းပါးရေးပါ။","ideas":["Pros: learn anywhere, cheaper, flexible, many teachers","Cons: poor internet and electricity, little contact, distractions","Your opinion: a mixture of online and classroom"],"words":["online education","flexible","internet connection","distracted","classroom","screen time"],"model":"<p>In recent years, online education has grown quickly. Students can now learn through their phones and computers instead of going to school. Like everything else, it has both advantages and disadvantages.</p><p>On the one hand, online learning has several advantages. First, students can learn anywhere and at any time, so they save time and travel costs. Second, it is flexible, and learners can study at their own speed. Moreover, they can find lessons from the best teachers in the world.</p><p>On the other hand, there are some disadvantages. Firstly, many students in villages do not have a stable internet connection or electricity. Secondly, students have little contact with their teachers and classmates, so it is hard to ask questions. In addition, it is easy to be distracted by games and social media, and long screen time makes our eyes tired.</p><p>In my opinion, online education is helpful, but it cannot fully replace the classroom. A mixture of both is the best way: students can learn in class and use online lessons for extra practice.</p><p>In conclusion, online education offers many chances, but we must solve its problems before it can help everyone.</p>"},{"id":"e-football","type":"essay","title":"Playing football can help us to stay healthy","my":"ဘောလုံးကစားခြင်းသည် ကျန်းမာရေးကို ကူညီသည်","prompt":"Write an essay on <b>Playing football can help us to stay healthy</b>.","promptMy":"ဘောလုံးကစားခြင်းသည် ကျန်းမာရေးကို ကူညီသည် − ဆောင်းပါးရေးပါ။","ideas":["Body: heart, lungs, muscles, bones, weight, illness","Mind: less stress, better sleep, teamwork, confidence","Friends and less phone time; avoid injuries by warming up"],"words":["exercise","muscles","teamwork","stress","injury","warm up"],"model":"<p>Football is the most popular sport in the world. Millions of people play it for fun, but few of them realise how much it helps their health. In my opinion, playing football is good for both our body and our mind.</p><p>Firstly, football is a good exercise for the body. Players run for a long time, so their hearts and lungs become stronger. It also builds strong legs and bones. In addition, it helps us to control our weight and lowers the risk of illnesses such as high blood pressure and diabetes. For example, a player can burn a lot of energy during a 90-minute game.</p><p>Secondly, football is good for the mind. Exercise reduces stress and worry, and we sleep better after a game. Moreover, it teaches us teamwork, discipline and self-confidence, because we must work together to win.</p><p>Thirdly, football helps us to make friends and spend less time on phones. However, injuries can happen. We can avoid them by warming up, wearing proper shoes and playing safely.</p><p>In conclusion, playing football keeps us healthy in body and mind. Everyone, young or old, should play it regularly.</p>"}];
+/* ================= state ================= */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='matric-writing-v1';
+let S={lang:'en',d:{},exam:null,stage:{}};
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&typeof o==='object')S=Object.assign(S,o)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const isMy=()=>S.lang==='my';
+const BY={};ITEMS.forEach(i=>BY[i.id]=i);
+const MAX={letter:10,essay:15},LIM={letter:300,essay:500},MIN={letter:120,essay:200};
+const draft=id=>S.d[id]||(S.d[id]={plan:[],text:'',checked:false,ticks:[],score:0,upd:0,shown:false});
+const wordsOf=t=>(t.trim().match(/\S+/g)||[]).length;
+/* ================= text (English / Burmese) ================= */
+const UI={en:{
+title:'Writing Practice',lang:'မြန်မာ',home:'Home',back:'← Back',
+tag:'Practise Part VIII (letters, 10 marks) and Part IX (essays, 15 marks) of the Matriculation English exam. The topics follow the patterns of past papers.',
+letters:'Letters',lettersD:'9 situations: say sorry, thank, invite, advise, recommend, tell news, ask about the weather.',
+essays:'Essays',essaysD:'13 topics: pollution, manners, energy, AI, stress, festivals, health and more.',
+exam:'Exam practice',examD:'A timed set like the real paper: 1 letter and 1 essay (choose from 3). 60 minutes.',
+drafts:'My writing',draftsD:'Your saved drafts and scores.',
+how:'How it works',h1:'Plan: write your main idea and 3 points (2 minutes).',h2:'Write: use the word counter, timer and phrase bank.',h3:'Check: the app checks length, layout and common mistakes.',h4:'Model: compare with a model answer.',
+saved:'Your work is saved on this phone.',
+letter:'Letter',essay:'Essay',marksL:'10 marks · up to 300 words',marksE:'15 marks · up to 500 words',
+plan:'Plan',write:'Write',check:'Check',model:'Model',
+planTitle:'Plan before you write',planL1:'Why am I writing? (the reason)',planL2:'Main news and details',planL3:'What do I ask or advise? How do I end?',
+planE1:'Main idea (my opinion)',planE2:'Point 1 + example',planE3:'Point 2 + example',planE4:'Point 3 or the other side',
+ideas:'Ideas for this topic',planTip:'A good plan takes 2 minutes and makes the writing easier.',
+toWrite:'Start writing →',
+words:'words',wlimit:'Keep between',timer:'Timer',start:'Start',pause:'Pause',reset:'Reset',min:'min',timeUp:'Time is up!',
+phrases:'Useful phrases',phrasesD:'Tap a phrase to add it to your writing.',showPh:'Show phrases',hidePh:'Hide phrases',
+layoutTop:'Insert address, date and “Dear…”',layoutEnd:'Insert ending',
+placeholderL:'Write your letter here.',placeholderE:'Write your essay here.',
+checkBtn:'Check my writing',recheck:'Check again',tooShort:'Write at least 20 words first.',
+yourScore:'Practice score',autoChecks:'Checked for you',well:'What you did well',next:'Try next time',
+sentCheck:'Sentences to double-check',sentD:'The app can be wrong. Read each sentence aloud: does it have a subject and a main verb?',
+tickHonest:'Now tick honestly',
+ok:'✓',no:'✗',
+modelTitle:'Model answer',modelGate:'Write your own answer first, then compare. It teaches you more.',showAnyway:'Show the model anyway',
+compare:'Do not copy the model. Look at its structure, its linking words and how each paragraph has one main idea.',
+keyWords:'Key words for this topic',avoid:'Mistakes to avoid',
+av1:'Every sentence needs a subject and a main verb. A group of words starting with who or which is not a full sentence.',
+av2:'Match the verb to the subject: pollution is, these problems cause.',
+av3:'Use a lot of with pollution, waste and energy. Use many only with things you can count.',
+av4:'Check spelling of the title and topic words.',
+gen1:'Every sentence has a subject and a main verb',gen2:'Singular and plural match (is/are, has/have)',gen3:'I checked spelling and word forms',
+emptyDrafts:'You have no saved writing yet. Choose a letter or an essay to begin.',
+open:'Open',del:'Delete',confirmDel:'Tap again to delete',updated:'Updated',score:'Score',
+examTitle:'Exam practice: Part VIII and Part IX',examIntro:'You have 60 minutes. Choose one letter and one essay. The model answers open after you finish.',
+newExam:'Start a new exam set',partL:'Part VIII: Letter',partE:'Part IX: Essay',finish:'Finish the exam',left:'left',
+finished:'Exam finished',finD:'Open each piece to check it and see the model answer.',checkIt:'Check and compare',noWriting:'No writing yet',
+continueEx:'Continue your exam',source:'Source',
+c_len:'Length is right',c_par:'Paragraphs',c_link:'Linking words',c_concl:'Clear conclusion',c_formal:'Formal style (no short forms)',
+c_addr:'Address at the top',c_date:'Date',c_dear:'“Dear …,” greeting',c_end:'Friendly ending',c_open:'Polite opening',c_reason:'Reason for writing',c_intro:'Introduction names the topic',
+good_len:'Your length is good',good_par:'You wrote in clear paragraphs',good_link:'You used linking words',good_concl:'You finished with a conclusion',good_layout:'Your letter layout is correct',good_open:'You opened politely',good_formal:'You kept a formal style',
+fix_len:'Aim for the right length',fix_par:'Write in separate paragraphs (introduction, body, conclusion)',fix_link:'Use more linking words (First, Moreover, As a result, However)',fix_concl:'End with a conclusion: In conclusion, … / To sum up, …',fix_formal:'Do not use short forms: write do not, not don’t',fix_addr:'Put your address at the top right',fix_date:'Add the date under the address',fix_dear:'Start with “Dear …,”',fix_end:'End with a friendly closing and your name',fix_open:'Start with a polite opening (ask about health)',fix_reason:'Say clearly why you are writing (I am writing to…)',
+note:'About this app',noteD:'Questions are written in the style of past Matriculation papers (letters and essays). The automatic checks help, but they cannot read meaning. Always read your own writing aloud.'
+},my:{
+title:'ရေးသားမှု လေ့ကျင့်ခန်း',lang:'English',home:'ပင်မ',back:'← နောက်သို့',
+tag:'တက္ကသိုလ်ဝင်တန်းစာမေးပွဲ အင်္ဂလိပ်စာ Part VIII (စာ၊ ၁၀ မှတ်) နှင့် Part IX (ဆောင်းပါး၊ ၁၅ မှတ်) ကို လေ့ကျင့်ပါ။ ခေါင်းစဉ်များသည် အရင်စာမေးပွဲများ၏ ပုံစံအတိုင်း ဖြစ်ပါတယ်။',
+letters:'စာများ',lettersD:'အခြေအနေ ၉ ခု − တောင်းပန်၊ ကျေးဇူးတင်၊ ဖိတ်ကြား၊ အကြံပေး၊ အကြံပြု၊ သတင်းပြော၊ ရာသီဥတုမေး။',
+essays:'ဆောင်းပါးများ',essaysD:'ခေါင်းစဉ် ၁၃ ခု − ညစ်ညမ်းမှု၊ ကျင့်ဝတ်၊ စွမ်းအင်၊ AI၊ စိတ်ဖိစီးမှု၊ ပွဲတော်၊ ကျန်းမာရေး စသည်။',
+exam:'စာမေးပွဲပုံစံ လေ့ကျင့်ခန်း',examD:'စာမေးပွဲအစစ်ကဲ့သို့ အချိန်ကန့်သတ်စုံ − စာ ၁ စောင်နှင့် ဆောင်းပါး ၁ ပုဒ် (၃ ခုမှ ရွေး)။ ၆၀ မိနစ်။',
+drafts:'ကျွန်ုပ်၏ စာများ',draftsD:'သိမ်းထားသော မူကြမ်းများနှင့် အမှတ်များ။',
+how:'အလုပ်လုပ်ပုံ',h1:'စီမံ − အဓိကအမြင်နှင့် အချက် ၃ ချက် ရေးပါ (၂ မိနစ်)။',h2:'ရေး − စာလုံးရေတွက်စက်၊ အချိန်နာရီ၊ စကားစုများကို သုံးပါ။',h3:'စစ် − အက်ပ်က အရှည်၊ ပုံစံ၊ အမှားများကို စစ်ပေးပါတယ်။',h4:'နမူနာ − နမူနာအဖြေနှင့် နှိုင်းယှဉ်ပါ။',
+saved:'သင့်အလုပ်ကို ဤဖုန်းတွင် သိမ်းထားပါတယ်။',
+letter:'စာ',essay:'ဆောင်းပါး',marksL:'၁၀ မှတ် · စာလုံး ၃၀၀ အထိ',marksE:'၁၅ မှတ် · စာလုံး ၅၀၀ အထိ',
+plan:'စီမံ',write:'ရေး',check:'စစ်',model:'နမူနာ',
+planTitle:'မရေးမီ စီစဉ်ပါ',planL1:'ဘာကြောင့် ရေးသလဲ။ (အကြောင်းရင်း)',planL2:'အဓိကသတင်းနှင့် အသေးစိတ်',planL3:'ဘာကို မေး/အကြံပေးမလဲ။ ဘယ်လို အဆုံးသတ်မလဲ။',
+planE1:'အဓိကအယူအဆ (ကျွန်ုပ်၏အမြင်)',planE2:'အချက် ၁ + ဥပမာ',planE3:'အချက် ၂ + ဥပမာ',planE4:'အချက် ၃ သို့မဟုတ် ဆန့်ကျင်ဘက်အမြင်',
+ideas:'ဤခေါင်းစဉ်အတွက် အယူအဆများ',planTip:'ကောင်းသောအစီအစဉ်သည် ၂ မိနစ်သာ ကြာပြီး ရေးရာတွင် ပိုလွယ်ပါတယ်။',
+toWrite:'ရေးစတင်ပါ →',
+words:'လုံး',wlimit:'အကြား ထားပါ',timer:'အချိန်',start:'စတင်',pause:'ရပ်',reset:'ပြန်စ',min:'မိနစ်',timeUp:'အချိန်ကုန်ပါပြီ!',
+phrases:'အသုံးဝင်သော စကားစုများ',phrasesD:'စကားစုကို နှိပ်လျှင် သင့်စာထဲသို့ ထည့်ပေးပါမယ်။',showPh:'စကားစုများ ပြပါ',hidePh:'စကားစုများ ဖျောက်ပါ',
+layoutTop:'လိပ်စာ၊ ရက်စွဲ၊ “Dear…” ထည့်ပါ',layoutEnd:'နိဂုံးစကား ထည့်ပါ',
+placeholderL:'သင့်စာကို ဤနေရာတွင် ရေးပါ။',placeholderE:'သင့်ဆောင်းပါးကို ဤနေရာတွင် ရေးပါ။',
+checkBtn:'ကျွန်ုပ်၏ စာကို စစ်ပါ',recheck:'ထပ်စစ်ပါ',tooShort:'အနည်းဆုံး စာလုံး ၂၀ အရင်ရေးပါ။',
+yourScore:'လေ့ကျင့်အမှတ်',autoChecks:'သင့်အတွက် စစ်ပေးထားသည်',well:'ကောင်းသောအချက်များ',next:'နောက်တစ်ကြိမ် ကြိုးစားရန်',
+sentCheck:'ထပ်စစ်သင့်သော စာကြောင်းများ',sentD:'အက်ပ်သည် မှားနိုင်ပါတယ်။ စာကြောင်းတစ်ကြောင်းချင်းကို အသံထွက်ဖတ်ပါ − subject နှင့် main verb ရှိသလား။',
+tickHonest:'ယခု ရိုးသားစွာ အမှတ်ခြစ်ပါ',
+ok:'✓',no:'✗',
+modelTitle:'နမူနာအဖြေ',modelGate:'ကိုယ်ပိုင်အဖြေကို အရင်ရေးပြီးမှ နှိုင်းယှဉ်ပါ။ ပိုသင်ယူရပါတယ်။',showAnyway:'ဘာပဲဖြစ်ဖြစ် နမူနာကို ပြပါ',
+compare:'နမူနာကို မကူးပါနှင့်။ ၎င်း၏ ပုံစံ၊ ချိတ်ဆက်စကားလုံးများနှင့် စာပိုဒ်တိုင်းတွင် အဓိကအချက်တစ်ခုစီ ပါပုံကို ကြည့်ပါ။',
+keyWords:'ဤခေါင်းစဉ်၏ အဓိကစကားလုံးများ',avoid:'ရှောင်ရန် အမှားများ',
+av1:'စာကြောင်းတိုင်းတွင် subject နှင့် main verb လိုပါတယ်။ who သို့မဟုတ် which ဖြင့်စသော စကားစုသည် စာကြောင်းအပြည့်မဟုတ်ပါ။',
+av2:'Verb ကို subject နှင့် ကိုက်ညီစေပါ − pollution is, these problems cause။',
+av3:'pollution, waste, energy တို့နှင့် a lot of သုံးပါ။ many ကို ရေတွက်နိုင်သောအရာများနှင့်သာ သုံးပါ။',
+av4:'ခေါင်းစဉ်နှင့် အဓိကစကားလုံးများ၏ စာလုံးပေါင်းကို စစ်ပါ။',
+gen1:'စာကြောင်းတိုင်းတွင် subject နှင့် main verb ရှိသည်',gen2:'singular နှင့် plural ကိုက်ညီသည် (is/are, has/have)',gen3:'စာလုံးပေါင်းနှင့် စကားလုံးပုံစံကို စစ်ပြီးပြီ',
+emptyDrafts:'သိမ်းထားသော စာ မရှိသေးပါ။ စာ သို့မဟုတ် ဆောင်းပါး ရွေးပြီး စတင်ပါ။',
+open:'ဖွင့်ပါ',del:'ဖျက်ပါ',confirmDel:'ထပ်နှိပ်ပြီး ဖျက်ပါ',updated:'ပြင်ဆင်သည့်ရက်',score:'အမှတ်',
+examTitle:'စာမေးပွဲပုံစံ − Part VIII နှင့် Part IX',examIntro:'၆၀ မိနစ် ရပါတယ်။ စာတစ်စောင်နှင့် ဆောင်းပါးတစ်ပုဒ် ရွေးပါ။ ပြီးမှ နမူနာအဖြေများ ပွင့်ပါမယ်။',
+newExam:'စာမေးပွဲစုံ အသစ်စတင်ပါ',partL:'Part VIII − စာ',partE:'Part IX − ဆောင်းပါး',finish:'စာမေးပွဲ ပြီးပါပြီ',left:'ကျန်',
+finished:'စာမေးပွဲ ပြီးပါပြီ',finD:'တစ်ခုချင်းဖွင့်ပြီး စစ်ဆေးကာ နမူနာအဖြေကို ကြည့်ပါ။',checkIt:'စစ်ပြီး နှိုင်းယှဉ်ပါ',noWriting:'မရေးရသေးပါ',
+continueEx:'စာမေးပွဲကို ဆက်လုပ်ပါ',source:'မူရင်း',
+c_len:'အရှည်မှန်သည်',c_par:'စာပိုဒ်များ',c_link:'ချိတ်ဆက်စကားလုံးများ',c_concl:'ရှင်းလင်းသော နိဂုံး',c_formal:'တရားဝင်ပုံစံ (အတိုကောက် မသုံး)',
+c_addr:'အပေါ်တွင် လိပ်စာ',c_date:'ရက်စွဲ',c_dear:'“Dear …,” နှုတ်ခွန်းဆက်',c_end:'ချစ်ခင်ဖွယ် နိဂုံးစကား',c_open:'ယဉ်ကျေးသော အစ',c_reason:'ရေးရခြင်း၏ အကြောင်းရင်း',c_intro:'နိဒါန်းတွင် ခေါင်းစဉ်ကို ဖော်ပြသည်',
+good_len:'သင်၏ အရှည်မှန်ပါတယ်',good_par:'ရှင်းလင်းသော စာပိုဒ်များဖြင့် ရေးထားသည်',good_link:'ချိတ်ဆက်စကားလုံးများ သုံးထားသည်',good_concl:'နိဂုံးဖြင့် အဆုံးသတ်ထားသည်',good_layout:'စာ၏ ပုံစံမှန်ကန်သည်',good_open:'ယဉ်ကျေးစွာ စထားသည်',good_formal:'တရားဝင်ပုံစံကို ထိန်းထားသည်',
+fix_len:'အရှည်ကို မှန်အောင်ရေးပါ',fix_par:'စာပိုဒ်ခွဲရေးပါ (နိဒါန်း၊ ကိုယ်ထည်၊ နိဂုံး)',fix_link:'ချိတ်ဆက်စကားလုံး ပိုသုံးပါ (First, Moreover, As a result, However)',fix_concl:'နိဂုံးဖြင့် အဆုံးသတ်ပါ − In conclusion, … / To sum up, …',fix_formal:'အတိုကောက် မသုံးပါနှင့် − don’t မဟုတ်ဘဲ do not ရေးပါ',fix_addr:'ညာဘက်အပေါ်တွင် လိပ်စာ ရေးပါ',fix_date:'လိပ်စာအောက်တွင် ရက်စွဲ ထည့်ပါ',fix_dear:'“Dear …,” ဖြင့် စပါ',fix_end:'ချစ်ခင်ဖွယ် နိဂုံးစကားနှင့် သင့်အမည် ရေးပါ',fix_open:'ယဉ်ကျေးသော စကားဖြင့် စပါ (ကျန်းမာရေး မေးပါ)',fix_reason:'ဘာကြောင့်ရေးသည်ကို ရှင်းရှင်းပြောပါ (I am writing to…)',
+note:'ဤအက်ပ်အကြောင်း',noteD:'မေးခွန်းများသည် အရင်တက္ကသိုလ်ဝင်တန်းစာမေးပွဲများ၏ ပုံစံ (စာနှင့် ဆောင်းပါး) အတိုင်း ရေးထားပါတယ်။ အလိုအလျောက်စစ်ဆေးမှုသည် အကူအညီဖြစ်သော်လည်း အဓိပ္ပာယ်ကို မဖတ်နိုင်ပါ။ ကိုယ်ရေးထားသည်ကို အသံထွက်ဖတ်ပါ။'
+}};
+const t=k=>(UI[S.lang]&&UI[S.lang][k])||UI.en[k]||k;
+const tt=it=>isMy()?it.my:it.title;
+const tp=it=>isMy()&&it.promptMy?it.promptMy:it.prompt;
+/* ================= phrase banks ================= */
+const PH={letter:[
+['Opening (health)',['I trust this letter finds you and your family in excellent health and high spirits.','I sincerely hope that you and your loved ones are enjoying good health and happiness.','I have been thinking of you lately, and I hope all is well with you and your family.','It was a pleasure to receive your letter, and I hope you are keeping well.']],
+['Opening (what I do, then ask)',['As for me, I am busy with my studies but keeping well. What have you been up to these days?','Here, everyone at home is fine. How are things going with you?']],
+['Reason for writing',['I am writing to…','The reason I am writing is to…','There is something important I would like to tell you.']],
+['Linking words',['To begin with,','In addition,','Moreover,','For this reason,','As a result,','For instance,','However,','Apart from this,']],
+['Closing',['I will be waiting eagerly for your reply.','Do write back when you have a spare moment.','Please convey my warm regards to your family.','Until we meet again, take good care of yourself.']],
+['Ending (friend or family)',['With warm regards,','With love and best wishes,','Yours affectionately,']]],
+essay:[
+['Instead of “Nowadays”',['These days,','In recent years,','At present,','In our modern age,','In this fast-changing world,','As we all know,']],
+['Introduction',['… is very important in our daily life.','In my opinion, …','This essay will discuss…']],
+['Start a point',['To begin with,','First and foremost,','Firstly,','Secondly,','Finally,']],
+['Add',['In addition,','Moreover,','Furthermore,','Besides this,']],
+['Cause and result',['Because of this,','For this reason,','As a result,','Consequently,','This leads to…']],
+['Examples',['For example,','For instance,','such as']],
+['Contrast',['However,','On the other hand,','Although …,']],
+['Conclusion',['In conclusion,','To sum up,','All in all,','Therefore, everyone should…']]]};
+/* ================= automatic checks ================= */
+const MONTHS='january|february|march|april|may|june|july|august|september|october|november|december';
+const LINK=/\b(firstly|secondly|thirdly|finally|first|second|third|moreover|furthermore|in addition|however|therefore|as a result|consequently|for example|for instance|on the other hand|in conclusion|to sum up|to begin with|besides|also|because|although|for this reason|because of this|apart from this|similarly|so that)\b/gi;
+function paras(t){return t.split(/\n+/).map(x=>x.trim()).filter(Boolean)}
+function autoChecks(it,text){
+  const n=wordsOf(text),ty=it.type,P=paras(text),out=[];
+  const lim=LIM[ty],min=MIN[ty];
+  out.push({k:'len',ok:n>=min&&n<=lim,txt:t('c_len')+' ('+n+' '+t('words')+', '+min+'–'+lim+')',good:'good_len',fix:'fix_len'});
+  const links=new Set((text.match(LINK)||[]).map(x=>x.toLowerCase()));
+  if(ty==='letter'){
+    const head=text.split(/\n/).slice(0,6).join('\n');
+    out.push({k:'addr',ok:/\bno\.?\s*\(?\d+/i.test(head),txt:t('c_addr'),fix:'fix_addr'});
+    out.push({k:'date',ok:new RegExp('\\b\\d{1,2}(st|nd|rd|th)?\\s+('+MONTHS+')\\b|\\b('+MONTHS+')\\s+\\d{1,2}\\b|\\b\\d{1,2}[./-]\\d{1,2}[./-]\\d{2,4}\\b','i').test(head),txt:t('c_date'),fix:'fix_date'});
+    out.push({k:'dear',ok:/\bdear\b/i.test(text),txt:t('c_dear'),fix:'fix_dear'});
+    out.push({k:'open',ok:/(hope|trust|how are you|thank|glad|delighted|pleasure|miss|thinking of you)/i.test(text.replace(/^[\s\S]*?\bdear\b[^\n]*\n/i,'').slice(0,500)),txt:t('c_open'),good:'good_open',fix:'fix_open'});
+    out.push({k:'reason',ok:/(i am writing|am writing|writing to|the reason i)/i.test(text),txt:t('c_reason'),fix:'fix_reason'});
+    out.push({k:'end',ok:/(yours\s+\w+|with love|love,|warm regards|best wishes|affectionately|your (loving |dear |close )?(friend|nephew|niece|cousin|son|daughter|brother|sister)|sincerely)/i.test(text.slice(-200)),txt:t('c_end'),fix:'fix_end'});
+    out.push({k:'par',ok:P.length>=4,txt:t('c_par')+': 3+ (≥4 '+(isMy()?'ကြောင်း':'blocks')+')',good:'good_par',fix:'fix_par'});
+    out.push({k:'link',ok:links.size>=3,txt:t('c_link')+' ≥3 ('+links.size+')',good:'good_link',fix:'fix_link'});
+  }else{
+    out.push({k:'par',ok:P.length>=4,txt:t('c_par')+' ≥4 ('+P.length+')',good:'good_par',fix:'fix_par'});
+    out.push({k:'link',ok:links.size>=4,txt:t('c_link')+' ≥4 ('+links.size+')',good:'good_link',fix:'fix_link'});
+    out.push({k:'concl',ok:/(in conclusion|to conclude|to sum up|in short|all in all|to summarise|to summarize)/i.test(text),txt:t('c_concl'),good:'good_concl',fix:'fix_concl'});
+  }
+  out.push({k:'formal',ok:!/\b\w+n['’]t\b|\b(it|that|there|he|she|i|we|they)['’](s|m|re|ve|ll|d)\b/i.test(text),txt:t('c_formal'),good:'good_formal',fix:'fix_formal'});
+  return out;
+}
+/* verbs (for the gentle sentence check) */
+const IRR=new Set('is are was were am be been being has have had having do does did done will would can could should must may might shall go goes went gone come comes came make makes made take takes took taken give gives gave given get gets got see sees saw seen say says said tell tells told know knows knew think thinks thought find finds found keep keeps kept leave leaves left bring brings brought buy buys bought catch caught drive drives drove driven eat eats ate eaten fall falls fell fly flies flew forget forgot grow grows grew hear hears heard hold holds held hurt let lose loses lost mean means meant meet meets met pay pays paid put read reads run runs ran sell sells sold send sends sent set sit sits sat sleep slept speak speaks spoke spend spent stand stands stood teach teaches taught understand understood wear wears wore win wins won write writes wrote begin begins began begun become becomes became break breaks broke build builds built choose chose cost costs cut feel feels felt'.split(/\s+/));
+const BASE=new Set('use help cause lead need want like love live work learn play show look reduce improve protect increase decrease affect effect dispose discover invent create produce provide allow enable depend contain include carry share travel visit invite thank ask answer call move change save waste pollute destroy harm hurt kill burn grow plant harvest cook clean wash enjoy hope wish believe agree disagree accept refuse suggest advise recommend encourage support respect follow obey practise practice study teach train finish start stop continue happen exist remain become appear seem prefer remember realise realize recognise recognize expect worry stress relax rest exercise sleep walk talk speak communicate express understand explain describe discuss celebrate decorate cover fill open close join attend contribute achieve succeed fail suffer treat cure prevent solve face handle manage control reach arrive stay wait send receive check test measure compare connect replace remove add reduce lack require offer bring give take make'.split(/\s+/));
+function isVerb(w){w=w.toLowerCase();if(IRR.has(w))return true;if(w.length>4&&w.endsWith('ed'))return true;if(BASE.has(w))return true;if(w.length>3&&BASE.has(w.replace(/es$/,'')))return true;if(w.length>3&&BASE.has(w.replace(/s$/,'')))return true;if(w.length>4&&w.endsWith('ies')&&BASE.has(w.replace(/ies$/,'y')))return true;return false}
+function sentences(text){return text.replace(/\n+/g,' ').split(/(?<=[.!?])\s*(?=[A-Z"“‘(])/).map(s=>s.trim()).filter(Boolean)}
+function sentFlags(text){
+  const out=[];
+  sentences(text).forEach(s=>{
+    const toks=s.replace(/[^A-Za-z'’\- ]/g,' ').split(/\s+/).filter(Boolean);
+    if(toks.length<5)return;
+    const ri=toks.findIndex((w,i)=>i>0&&/^(who|which|that|where|whose)$/i.test(w));
+    if(ri>0&&ri<=9&&/^(the|many|most|all|some|a|an|people|those|these|students|children)$/i.test(toks[0])){
+      const after=toks.slice(ri+1),vs=after.filter(isVerb).length;
+      if(vs<=1){out.push({s,msg:isMy()?'“'+toks[ri]+'” ပါသော စကားစုသည် ဖော်ပြချက်သာဖြစ်နိုင်ပါတယ်။ စာကြောင်းကို ဆက်ရန် main verb လိုနိုင်ပါတယ်။':'The part with “'+toks[ri]+'” only describes a noun. The sentence may need its own main verb after it.'});return}
+    }
+    if(toks.length>=6&&!toks.some(isVerb)){out.push({s,msg:isMy()?'main verb ရှိမရှိ စစ်ပါ။':'Check: does this sentence have a main verb?'})}
+  });
+  return out.slice(0,4);
+}
+const UNC='pollution|waste|rubbish|energy|information|advice|traffic|water|air|money|knowledge|equipment|furniture|homework|research|noise|health|music|garbage|electricity';
+const HINTS=[
+ [new RegExp('\\bmany\\s+('+UNC+')\\b','i'),'Use “a lot of” (or “much”) with things you cannot count: a lot of pollution.','ရေတွက်မရသောအရာများနှင့် “a lot of” သုံးပါ − a lot of pollution။'],
+ [/\b(pollution|artificial intelligence|energy|information|advice|waste|noise|health|knowledge|water)\s+(are|have)\b/i,'These nouns are singular: pollution is…, artificial intelligence has…','ဤ noun များသည် singular ဖြစ်သည် − pollution is…, artificial intelligence has…'],
+ [/\b(to|should|can|will|must|please|also)\s+advice\b/i,'“Advise” is the verb. “Advice” is the noun.','“Advise” သည် verb ဖြစ်ပြီး “advice” သည် noun ဖြစ်ပါတယ်။'],
+ [/\b(adverse|bad|good|positive|negative|harmful|big|great|serious)\s+affect\b/i,'“Effect” is the noun: adverse effects.','noun မှာ “effect” ဖြစ်ပါတယ် − adverse effects။'],
+ [/\bin today\b(?!['’]s)/i,'Try “Nowadays” or “These days” instead of “In today”.','“In today” အစား “Nowadays” သို့မဟုတ် “These days” သုံးပါ။'],
+ [/\breason of\b/i,'Say “the reason for”.','“the reason for” ဟု ပြောပါ။'],
+ [/\bresponsible to\b/i,'Say “responsible for” + -ing.','“responsible for” + -ing ဟု ပြောပါ။'],
+ [/\bdispose\s+(?!of\b)(many|the|a|waste|rubbish|garbage|their|our)/i,'Say “dispose of”.','“dispose of” ဟု ပြောပါ။'],
+ [/\b(are|is|was|were)\s+poverty\b/i,'Use the adjective “poor”, not the noun “poverty”.','noun “poverty” မဟုတ်ဘဲ adjective “poor” သုံးပါ။'],
+ [/\b(stay|stays|staying|be|feel|are|is)\s+comfort\b/i,'Use “comfortable” (adjective) or “comfortably” (adverb).','“comfortable” (adjective) သို့မဟုတ် “comfortably” (adverb) သုံးပါ။'],
+ [/\b(he|she|it)\s+(have|do|go|are)\b/i,'With he / she / it: has, does, goes, is.','he / she / it နှင့် − has, does, goes, is။'],
+ [/\b(they|we|you|people)\s+(has|is|does|was)\b/i,'With they / we / you / people: have, are, do, were.','they / we / you / people နှင့် − have, are, do, were။'],
+ [/\bcan not\b/i,'Write “cannot” as one word.','“cannot” ကို တစ်လုံးတည်း ရေးပါ။'],
+ [/\b[A-Z]{6,}\b/,'Avoid capital letters in the middle of a sentence.','စာကြောင်းအလယ်တွင် စာလုံးကြီး မသုံးပါနှင့်။'],
+ [/\ban\s+(use|useful|university|unique|european|one|usual)\b/i,'Use “a” before these words: a useful, a university.','ဤစကားလုံးများရှေ့တွင် “a” သုံးပါ − a useful, a university။'],
+ [/\ba\s+(hour|honest|important|interesting|issue|opportunity|exercise|environment|animal|idea|example)\b/i,'Use “an” before a vowel sound: an important, an idea.','သရအသံရှေ့တွင် “an” သုံးပါ − an important, an idea။']
+];
+function thisPlural(text){
+  const m=[...text.matchAll(/\bthis\s+([a-z]{4,})\b/gi)];
+  for(const x of m){const w=x[1].toLowerCase();if(w.endsWith('s')&&!/(ss|us|is|as|ous)$/.test(w)&&!isVerb(w)&&!/^(this|thus|always|sometimes|perhaps)$/.test(w))return x[0]}
+  return null;
+}
+function hints(text){
+  const out=[];
+  HINTS.forEach(([re,en,my])=>{const m=text.match(re);if(m&&out.length<5)out.push({q:m[0],m:isMy()?my:en})});
+  const tp_=thisPlural(text);
+  if(tp_&&out.length<5)out.push({q:tp_,m:isMy()?'ကိန်းများနှင့် “these” သုံးပါ − these problems။':'Use “these” with plural nouns: these problems.'});
+  return out;
+}
+/* ================= score ================= */
+function rubric(it){return it.chk.concat([t('gen1'),t('gen2'),t('gen3')])}
+function calcScore(it,d){
+  const auto=autoChecks(it,d.text),rub=rubric(it);
+  const total=auto.length+rub.length,got=auto.filter(a=>a.ok).length+rub.filter((_,i)=>d.ticks[i]).length;
+  return Math.round(got/total*MAX[it.type]*2)/2;
+}
+const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1);
+/* ================= timer ================= */
+let TM={sec:0,run:false,h:null,target:0};
+function tmStop(){if(TM.h){clearInterval(TM.h);TM.h=null}TM.run=false}
+function tmFmt(s){const a=Math.abs(s),m=Math.floor(a/60),r=a%60;return(s<0?'-':'')+String(m).padStart(2,'0')+':'+String(r).padStart(2,'0')}
+function tmTick(){TM.sec--;const e=$('#tm');if(e){e.textContent=tmFmt(TM.sec);if(TM.sec<=0){e.parentElement.classList.add('warn')}}}
+function tmToggle(){if(TM.run){tmStop()}else{if(TM.sec<=0)TM.sec=TM.target;TM.run=true;TM.h=setInterval(tmTick,1000)}const b=$('#tmb');if(b)b.textContent=TM.run?t('pause'):t('start')}
+function tmReset(min){tmStop();TM.target=min*60;TM.sec=TM.target;const e=$('#tm');if(e){e.textContent=tmFmt(TM.sec);e.parentElement.classList.remove('warn')}const b=$('#tmb');if(b)b.textContent=t('start')}
+/* ================= views ================= */
+function dateStr(){const d=new Date(),n=d.getDate(),s=(n%10===1&&n!==11)?'st':(n%10===2&&n!==12)?'nd':(n%10===3&&n!==13)?'rd':'th';return n+s+' '+d.toLocaleString('en-GB',{month:'long'})+' '+d.getFullYear()}
+function homeView(){
+  const nd=Object.values(S.d).filter(x=>x.text&&x.text.trim()).length;
+  let h=`<div class="hero"><div class="kicker">${t('note').length?'Grade 12 · Matriculation English':''}</div><h1 style="margin-top:6px">${t('title')}</h1><p style="margin-top:10px">${t('tag')}</p></div><div class="cards">`;
+  h+=`<button class="tile main" data-go="letters"><b>${t('letters')}</b><span>${t('lettersD')}</span></button>`;
+  h+=`<button class="tile main" data-go="essays"><b>${t('essays')}</b><span>${t('essaysD')}</span></button>`;
+  h+=`<button class="tile" data-go="exam"><b>${t('exam')}</b><span>${t('examD')}</span></button>`;
+  h+=`<button class="tile" data-go="drafts"><b>${t('drafts')} (${nd})</b><span>${t('draftsD')}</span></button></div>`;
+  h+=`<div class="card"><b>${t('how')}</b><ol style="margin:6px 0 0"><li>${t('h1')}</li><li>${t('h2')}</li><li>${t('h3')}</li><li>${t('h4')}</li></ol><p class="hint" style="margin:8px 0 0">${t('saved')}</p></div>`;
+  h+=`<div class="card"><b>${t('note')}</b><p class="hint" style="margin:6px 0 0">${t('noteD')}</p></div>`;
+  return h;
+}
+function listView(type){
+  const arr=ITEMS.filter(i=>i.type===type);
+  let h=`<div class="hero" style="padding-top:16px"><h2>${t(type==='letter'?'letters':'essays')}</h2><p class="hint">${t(type==='letter'?'marksL':'marksE')}</p></div><div class="list">`;
+  arr.forEach(i=>{const d=S.d[i.id],w=d?wordsOf(d.text||''):0;
+    h+=`<button class="it" data-go="w/${i.id}"><div class="n"><b>${esc(tt(i))}</b><small>${i.job?'<span class="tag">'+esc(i.job)+'</span>':''}${w?w+' '+t('words')+(d.checked?' · '+t('score')+' '+fmt(d.score)+'/'+MAX[i.type]:''):''}</small></div><span aria-hidden="true">›</span></button>`});
+  return h+'</div>';
+}
+function draftsView(){
+  const ids=Object.keys(S.d).filter(id=>BY[id]&&S.d[id].text&&S.d[id].text.trim()).sort((a,b)=>(S.d[b].upd||0)-(S.d[a].upd||0));
+  let h=`<div class="hero" style="padding-top:16px"><h2>${t('drafts')}</h2></div>`;
+  if(!ids.length)return h+`<div class="card">${t('emptyDrafts')}</div>`;
+  h+='<div class="list">';
+  ids.forEach(id=>{const i=BY[id],d=S.d[id],dt=d.upd?new Date(d.upd).toLocaleDateString():'';
+    h+=`<div class="card" style="margin:0"><b>${esc(tt(i))}</b><div class="hint">${t(i.type)} · ${wordsOf(d.text)} ${t('words')}${d.checked?' · '+t('score')+' '+fmt(d.score)+'/'+MAX[i.type]:''} · ${t('updated')} ${dt}</div><div class="row"><button class="btn sm pri" data-go="w/${id}">${t('open')}</button><button class="btn sm" data-act="deld" data-id="${id}">${t('del')}</button></div></div>`});
+  return h+'</div>';
+}
+function stageTabs(id,cur,gateModel){
+  const st=['plan','write','check','model'];
+  return `<div class="chips" id="st">`+st.map(s=>`<button class="chip" aria-pressed="${s===cur}" data-act="stage" data-id="${id}" data-s="${s}">${t(s)}</button>`).join('')+`</div>`;
+}
+function planHTML(it){
+  const d=draft(it.id),L=it.type==='letter';
+  const labs=L?['planL1','planL2','planL3']:['planE1','planE2','planE3','planE4'];
+  let h=`<div class="card"><h3>${t('planTitle')}</h3><p class="hint">${t('planTip')}</p><div class="tip"><span class="l">${t('ideas')}</span><ul style="margin:4px 0 0">${it.ideas.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  labs.forEach((k,i)=>{h+=`<label class="lab" for="pl${i}">${t(k)}</label><textarea id="pl${i}" rows="2" data-plan="${i}" data-id="${it.id}">${esc(d.plan[i]||'')}</textarea>`});
+  h+=`<div class="row"><button class="btn pri" data-act="stage" data-id="${it.id}" data-s="write">${t('toWrite')}</button></div></div>`;
+  return h;
+}
+function writeHTML(it,exam){
+  const d=draft(it.id),L=it.type==='letter',n=wordsOf(d.text);
+  const defMin=L?20:40;
+  if(TM.target===0||!exam&&!TM.run&&TM.target!==defMin*60&&TM.sec===TM.target){TM.target=defMin*60;TM.sec=TM.target}
+  let h='';
+  if(d.plan.some(x=>x&&x.trim()))h+=`<details class="card" style="padding:10px 14px"><summary style="cursor:pointer;font-weight:700">${t('plan')}</summary><ul style="margin:6px 0 0">${d.plan.filter(x=>x&&x.trim()).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`;
+  if(!exam)h+=`<div class="row" style="margin:6px 0"><span class="pill" id="tmw">${t('timer')}: <span id="tm">${tmFmt(TM.sec)}</span></span><button class="btn sm" id="tmb" data-act="tm">${TM.run?t('pause'):t('start')}</button><select id="tms" data-act="tmsel" style="width:auto;min-height:38px"><option value="20" ${defMin===20?'selected':''}>20 ${t('min')}</option><option value="30">30 ${t('min')}</option><option value="40" ${defMin===40?'selected':''}>40 ${t('min')}</option><option value="60">60 ${t('min')}</option></select></div>`;
+  h+=`<div class="row" style="margin:6px 0">`;
+  if(L){h+=`<button class="btn sm" data-act="ltop" data-id="${it.id}">${t('layoutTop')}</button><button class="btn sm" data-act="lend" data-id="${it.id}">${t('layoutEnd')}</button>`}
+  h+=`<button class="btn sm" data-act="phr">${S.showPh?t('hidePh'):t('showPh')}</button></div>`;
+  if(S.showPh)h+=phraseHTML(it);
+  h+=`<textarea id="wt" data-w="${it.id}" placeholder="${t(L?'placeholderL':'placeholderE')}" spellcheck="false">${esc(d.text)}</textarea>`;
+  h+=`<div class="wc" id="wc"></div>`;
+  return h;
+}
+function phraseHTML(it){
+  const bank=PH[it.type];let h=`<div class="card"><b>${t('phrases')}</b><p class="hint">${t('phrasesD')}</p>`;
+  const extra=it.type==='letter'?it.phr:it.words;
+  if(extra&&extra.length)h+=`<div class="l" style="margin-top:8px">${esc(tt(it))}</div><div class="ph">${extra.map(x=>`<button data-act="ins" data-p="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
+  bank.forEach(([g,arr])=>{h+=`<div class="l" style="margin-top:8px">${esc(g)}</div><div class="ph">${arr.map(x=>`<button data-act="ins" data-p="${esc(x)}">${esc(x)}</button>`).join('')}</div>`});
+  return h+'</div>';
+}
+function updWC(it){
+  const ta=$('#wt'),wc=$('#wc');if(!ta||!wc)return;
+  const n=wordsOf(ta.value),lim=LIM[it.type],min=MIN[it.type];
+  wc.textContent=n+' / '+lim+' '+t('words')+' ('+t('wlimit')+' '+min+'–'+lim+')';
+  wc.className='wc '+(n>lim?'over':n>=min?'ok':'');
+}
+function checkHTML(it){
+  const d=draft(it.id);
+  if(wordsOf(d.text)<20)return `<div class="warn"><span class="l">${t('check')}</span>${t('tooShort')}</div><div class="row"><button class="btn pri" data-act="stage" data-id="${it.id}" data-s="write">${t('write')} →</button></div>`;
+  let h=`<div class="row"><button class="btn pri" data-act="chk" data-id="${it.id}">${d.checked?t('recheck'):t('checkBtn')}</button></div>`;
+  if(!d.checked)return h;
+  const auto=autoChecks(it,d.text),rub=rubric(it),max=MAX[it.type];
+  const goods=[...new Set(auto.filter(a=>a.ok&&a.good).map(a=>a.good))];
+  if(auto.some(a=>a.ok&&['addr','date','dear','end'].includes(a.k))&&['addr','date','dear','end'].every(k=>(auto.find(a=>a.k===k)||{ok:true}).ok||it.type!=='letter'))goods.push('good_layout');
+  const fixes=auto.filter(a=>!a.ok&&a.fix).map(a=>a.fix);
+  const hs=hints(d.text),sf=sentFlags(d.text);
+  h+=`<div class="card"><div class="kicker">${t('yourScore')}</div><div class="scorebox"><h1 id="sc">${fmt(d.score)} / ${max}</h1></div></div>`;
+  if(goods.length)h+=`<div class="good"><span class="l">${t('well')}</span><ul style="margin:4px 0 0">${goods.slice(0,5).map(g=>`<li>${t(g)}</li>`).join('')}</ul></div>`;
+  const nx=fixes.map(f=>t(f)).concat(hs.map(x=>'“'+esc(x.q)+'” → '+esc(x.m)));
+  if(nx.length)h+=`<div class="warn"><span class="l">${t('next')}</span><ul style="margin:4px 0 0">${nx.slice(0,6).map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  if(sf.length)h+=`<div class="card"><b>${t('sentCheck')}</b><p class="hint">${t('sentD')}</p>${sf.map(x=>`<div class="sent">${esc(x.s)}<div class="hint">${esc(x.msg)}</div></div>`).join('')}</div>`;
+  h+=`<div class="card"><b>${t('autoChecks')}</b><div class="chk" style="margin-top:6px">${auto.map(a=>`<label><span class="a" style="color:${a.ok?'var(--good)':'var(--bad)'}">${a.ok?'✓':'✗'}</span><span>${esc(a.txt)}</span></label>`).join('')}</div>
+  <b style="display:block;margin-top:10px">${t('tickHonest')}</b><div class="chk">${rub.map((x,i)=>`<label><input type="checkbox" data-act="tick" data-id="${it.id}" data-i="${i}" ${d.ticks[i]?'checked':''}><span>${esc(x)}</span></label>`).join('')}</div></div>`;
+  h+=`<div class="row"><button class="btn pri" data-act="stage" data-id="${it.id}" data-s="model">${t('model')} →</button></div>`;
+  return h;
+}
+function modelHTML(it){
+  const d=draft(it.id),n=wordsOf(d.text);
+  if(n<60&&!d.shown)return `<div class="tip"><span class="l">${t('model')}</span>${t('modelGate')}</div><div class="row"><button class="btn pri" data-act="stage" data-id="${it.id}" data-s="write">${t('write')} →</button><button class="btn" data-act="showm" data-id="${it.id}">${t('showAnyway')}</button></div>`;
+  let h=`<h3>${t('modelTitle')}</h3><div class="model">${it.model}</div><div class="warn"><span class="l">${t('compare').split('.')[0]}</span>${t('compare')}</div>`;
+  const extra=it.type==='essay'?it.words:it.phr;
+  if(extra&&extra.length)h+=`<div class="card"><b>${t('keyWords')}</b><ul style="margin:6px 0 0">${extra.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  h+=`<div class="card"><b>${t('avoid')}</b><ul style="margin:6px 0 0"><li>${t('av1')}</li><li>${t('av2')}</li><li>${t('av3')}</li><li>${t('av4')}</li></ul></div>`;
+  return h;
+}
+function itemView(id,exam){
+  const it=BY[id];if(!it)return homeView();
+  const cur=exam?'write':(S.stage[id]||'plan');
+  let h=`<div class="hero" style="padding-top:14px"><div class="kicker">${t(it.type)} · ${t(it.type==='letter'?'marksL':'marksE')}</div><h2 style="margin-top:4px">${esc(tt(it))}</h2></div><div class="card"><div class="l">${t('write')}</div><p style="margin:0">${tp(it)}</p></div>`;
+  if(!exam)h+=stageTabs(id,cur);
+  h+=`<div id="sbody">`+(cur==='plan'?planHTML(it):cur==='write'?writeHTML(it,exam):cur==='check'?checkHTML(it):modelHTML(it))+`</div>`;
+  return h;
+}
+/* ----- exam ----- */
+function pick(arr,n){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)}
+function newExam(){
+  S.exam={letters:pick(ITEMS.filter(i=>i.type==='letter').map(i=>i.id),2),essays:pick(ITEMS.filter(i=>i.type==='essay').map(i=>i.id),3),end:Date.now()+3600*1000,part:'L',sel:{},done:false};
+  S.exam.sel.L=S.exam.letters[0];S.exam.sel.E=S.exam.essays[0];
+  S.exam.letters.concat(S.exam.essays).forEach(id=>{const d=draft(id);d.text='';d.checked=false;d.ticks=[];d.plan=[];d.shown=false});
+  save();
+}
+let EXT=null;
+function examView(){
+  const ex=S.exam;
+  if(!ex)return `<div class="hero" style="padding-top:16px"><h2>${t('examTitle')}</h2><p>${t('examIntro')}</p></div><div class="row"><button class="btn pri" data-act="newex">${t('newExam')}</button></div>`;
+  const left=Math.max(0,Math.round((ex.end-Date.now())/1000));
+  let h=`<div class="hero" style="padding-top:14px"><h2>${t('examTitle')}</h2></div>`;
+  if(ex.done){
+    h+=`<div class="card"><b>${t('finished')}</b><p class="hint">${t('finD')}</p></div><div class="list">`;
+    ex.letters.concat(ex.essays).forEach(id=>{const i=BY[id],d=S.d[id],w=d?wordsOf(d.text):0;
+      h+=`<div class="card" style="margin:0"><b>${esc(tt(i))}</b><div class="hint">${t(i.type)} · ${w?w+' '+t('words'):t('noWriting')}</div><div class="row"><button class="btn sm pri" data-act="exopen" data-id="${id}">${t('checkIt')}</button></div></div>`});
+    h+=`</div><div class="row" style="margin-top:14px"><button class="btn" data-act="newex">${t('newExam')}</button></div>`;
+    return h;
+  }
+  h+=`<div class="row"><span class="pill ${left<300?'warn':''}">⏱ <span id="ext">${tmFmt(left)}</span> ${t('left')}</span><button class="btn sm" data-act="exfin">${t('finish')}</button></div>`;
+  h+=`<div class="chips"><button class="chip" aria-pressed="${ex.part==='L'}" data-act="expart" data-p="L">${t('partL')}</button><button class="chip" aria-pressed="${ex.part==='E'}" data-act="expart" data-p="E">${t('partE')}</button></div>`;
+  const ids=ex.part==='L'?ex.letters:ex.essays;
+  h+=`<div class="chips">`+ids.map((id,i)=>`<button class="chip" aria-pressed="${ex.sel[ex.part]===id}" data-act="exsel" data-id="${id}">${t('open').length?'Option '+(i+1):''}</button>`).join('')+`</div>`;
+  h+=itemView(ex.sel[ex.part],true);
+  return h;
+}
+/* ================= shell ================= */
+function render(){
+  tmStop();clearInterval(EXT);EXT=null;
+  document.documentElement.lang=isMy()?'my':'en';
+  const hash=(location.hash||'#home').slice(1),root=$('#app');
+  let body='',title=t('title'),back=hash!=='home';
+  if(hash==='letters'){body=listView('letter')}
+  else if(hash==='essays'){body=listView('essay')}
+  else if(hash==='drafts'){body=draftsView()}
+  else if(hash==='exam'){body=examView()}
+  else if(hash.startsWith('w/')){const id=hash.slice(2);body=itemView(id,false)}
+  else body=homeView();
+  root.innerHTML=`<div class="top"><div class="wrap">${back?`<button class="btn sm" data-go="home">← ${t('home')}</button>`:''}<div class="brand">${title}</div><button class="btn sm" data-act="lang">${t('lang')}</button></div></div><div class="wrap">${body}</div>`;
+  const id=hash.startsWith('w/')?hash.slice(2):(hash==='exam'&&S.exam&&!S.exam.done?S.exam.sel[S.exam.part]:null);
+  if(id&&BY[id])updWC(BY[id]);
+  if(hash==='exam'&&S.exam&&!S.exam.done){EXT=setInterval(()=>{const e=$('#ext');if(!e)return;const l=Math.round((S.exam.end-Date.now())/1000);e.textContent=tmFmt(Math.max(0,l));if(l<=0){clearInterval(EXT)}},1000)}
+}
+function go(h){if(location.hash==='#'+h)render();else location.hash=h;window.scrollTo(0,0)}
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+function curItemId(){const h=(location.hash||'').slice(1);if(h.startsWith('w/'))return h.slice(2);if(h==='exam'&&S.exam)return S.exam.sel[S.exam.part];return null}
+function insertAt(txt){
+  const ta=$('#wt');if(!ta)return;
+  const a=ta.selectionStart??ta.value.length,b=ta.selectionEnd??a;
+  let ins=txt;const before=ta.value.slice(0,a);
+  if(before&&!/[\s]$/.test(before))ins=' '+ins;
+  ta.value=before+ins+ta.value.slice(b);
+  const p=(before+ins).length;ta.focus();ta.setSelectionRange(p,p);
+  ta.dispatchEvent(new Event('input',{bubbles:true}));
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,id=b.dataset.id||curItemId(),it=BY[id];
+  if(a==='lang'){const y=window.scrollY;S.lang=isMy()?'en':'my';save();render();window.scrollTo(0,y)}
+  else if(a==='stage'){S.stage[id]=b.dataset.s;save();render();window.scrollTo(0,0)}
+  else if(a==='phr'){S.showPh=!S.showPh;save();const d=draft(id),ta=$('#wt');if(ta){d.text=ta.value}render()}
+  else if(a==='ins'){insertAt(b.dataset.p)}
+  else if(a==='ltop'){const ta=$('#wt');const ad=it.addr.split(',').map(x=>x.trim());const l1=ad.slice(0,2).join(', ')+',',l2=ad.slice(2).join(', ')+'.';const top=l1+'\n'+l2+'\n'+dateStr()+'\n\nDear '+it.to+',\n\n';if(!ta.value.trim())ta.value=top;else ta.value=top+ta.value;ta.focus();ta.dispatchEvent(new Event('input',{bubbles:true}))}
+  else if(a==='lend'){const ta=$('#wt');ta.value=ta.value.replace(/\s+$/,'')+'\n\nI will be waiting eagerly for your reply.\n\nWith warm regards,\n'+it.name;ta.focus();ta.dispatchEvent(new Event('input',{bubbles:true}))}
+  else if(a==='tm'){tmToggle()}
+  else if(a==='chk'){const d=draft(id);d.checked=true;d.score=calcScore(it,d);d.upd=Date.now();save();render();const c=$('.chk');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(a==='tick'){}
+  else if(a==='showm'){draft(id).shown=true;save();render()}
+  else if(a==='deld'){if(b.dataset.armed){delete S.d[id];save();render()}else{b.dataset.armed=1;b.textContent=t('confirmDel')}}
+  else if(a==='newex'){newExam();render();window.scrollTo(0,0)}
+  else if(a==='exfin'){S.exam.done=true;save();render();window.scrollTo(0,0)}
+  else if(a==='expart'){S.exam.part=b.dataset.p;save();render()}
+  else if(a==='exsel'){S.exam.sel[S.exam.part]=b.dataset.id;save();render()}
+  else if(a==='exopen'){S.stage[id]='check';save();go('w/'+id)}
+});
+document.addEventListener('change',e=>{
+  const t_=e.target;
+  if(t_.dataset.act==='tick'){const it=BY[t_.dataset.id],d=draft(it.id);d.ticks[+t_.dataset.i]=t_.checked;d.score=calcScore(it,d);save();const s=$('#sc');if(s)s.textContent=fmt(d.score)+' / '+MAX[it.type]}
+  else if(t_.dataset.act==='tmsel'){tmReset(+t_.value)}
+});
+document.addEventListener('input',e=>{
+  const t_=e.target;
+  if(t_.dataset.w){const it=BY[t_.dataset.w],d=draft(it.id);d.text=t_.value;d.upd=Date.now();save();updWC(it)}
+  else if(t_.dataset.plan!==undefined){const d=draft(t_.dataset.id);d.plan[+t_.dataset.plan]=t_.value;save()}
+});
+render();
+</script></body></html>
